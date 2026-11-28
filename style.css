@@ -17,7 +17,7 @@
   --display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
   --body: "Hanken Grotesk", "Segoe UI", system-ui, sans-serif;
   --max: 1160px;
-  --read: 66ch;
+  --read: 70ch;
 }
 
 * { box-sizing: border-box; }
@@ -27,8 +27,8 @@ body {
   background: var(--ink);
   color: var(--cream);
   font-family: var(--body);
-  font-size: 1.05rem;
-  line-height: 1.65;
+  font-size: 1.2rem;
+  line-height: 1.7;
   -webkit-font-smoothing: antialiased;
 }
 img { max-width: 100%; display: block; height: auto; }
@@ -39,7 +39,7 @@ a:hover { color: var(--rust-bright); }
 h1, h2, h3 { font-family: var(--display); color: var(--cream); line-height: 1; letter-spacing: 0.005em; font-weight: 800; }
 h1 { font-size: clamp(2.6rem, 6vw, 4.2rem); margin: 0 0 16px; }
 h2 { font-size: clamp(1.9rem, 3.4vw, 2.5rem); margin: 56px 0 12px; }
-h3 { font-size: 1.6rem; margin: 44px 0 6px; }
+h3 { font-size: 1.9rem; margin: 44px 0 8px; }
 p { max-width: var(--read); margin: 8px 0; }
 
 /* header */
@@ -69,7 +69,7 @@ main.flush { max-width: none; padding: 0 0 90px; }
 .cover .lead { color: var(--cream); font-size: 1.2rem; max-width: 46ch; }
 .cover .cta { margin-top: 20px; }
 
-.lead { color: var(--soft); font-size: 1.12rem; }
+.lead { color: var(--soft); font-size: 1.4rem; line-height: 1.55; max-width: 60ch; }
 
 /* work: an uneven wall of renders, each with a pinned process sketch */
 .wall { display: grid; grid-template-columns: repeat(12, 1fr); gap: 56px 28px; margin-top: 32px; }
@@ -130,17 +130,17 @@ main.flush { max-width: none; padding: 0 0 90px; }
 .back:hover { color: var(--rust-bright); }
 .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0; margin: 26px 0; border-top: 3px solid var(--rust); }
 .fact { padding: 12px 18px 12px 0; border-bottom: 1px solid var(--line); }
-.fact b { display: block; font-size: .85rem; font-weight: 600; color: var(--soft); }
+.fact b { display: block; font-size: .95rem; font-weight: 600; color: var(--soft); }
 ul.bullets { padding-left: 20px; max-width: var(--read); }
-ul.bullets li { margin: 7px 0; }
-.hero-img { width: 100%; margin: 26px 0; border-radius: 6px; }
+ul.bullets li { margin: 10px 0; font-size: 1.22rem; }
+.hero-img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin: 28px 0 32px; border-radius: 8px; }
 img { border-radius: 6px; }
 .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin: 18px 0; }
 .gallery.tall { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
 .gallery.wide { grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); }
 @media (max-width: 520px) { .gallery.wide { grid-template-columns: 1fr; } }
 figure { margin: 0; }
-figcaption { color: var(--soft); font-size: .88rem; margin-top: 6px; }
+figcaption { color: var(--soft); font-size: 1rem; margin-top: 6px; }
 .step { display: block; }
 .step h3 { border-left: 4px solid var(--rust); padding-left: 12px; margin-top: 50px; }
 .step > img, .step > figure, .step > .gallery { margin-top: 14px; }
@@ -182,4 +182,14 @@ hr.divider { border: 0; border-top: 1px solid var(--line); margin: 56px 0; }
 @media (max-width: 520px) {
   .gallery[data-cols] { grid-template-columns: 1fr; }
   [data-w] { width: 100% !important; }
+}
+
+/* project showcase: big images right under the hero */
+.showcase { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 28px 0 8px; }
+.showcase.three { grid-template-columns: repeat(3, 1fr); }
+.showcase img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; }
+@media (max-width: 640px) {
+  .showcase, .showcase.three { grid-template-columns: 1fr; }
+  body { font-size: 1.1rem; }
+  .lead { font-size: 1.2rem; }
 }
