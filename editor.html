@@ -165,6 +165,8 @@
 
       <div id="galTools" class="hidden">
         <button class="ghost full" id="bGalAdd">+ Add images to this gallery</button>
+        <button class="ghost full" id="bGalMode" style="margin-top:8px">Turn into slideshow</button>
+        <p class="hint">Slideshows move to the next image every 3 seconds on your live site, and visitors can click to see them full screen. Here in the editor they show as a grid so you can edit them.</p>
         <div class="row" style="margin-top:8px"><label for="galCols" style="margin:0">Columns</label>
           <select id="galCols"><option value="">Auto</option><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
       </div>
@@ -478,7 +480,7 @@ function render(html) {
 
 /* ---------- making the page editable ---------- */
 const TEXT = "h1,h2,h3,h4,p,li,figcaption,.fact,.pin span,.tags span,.phase,a.btn,a.back,.go,.social a,footer p";
-const CONTAINERS = "main,section,.step,.wall,.gallery,.facts,ul,ol,.about,.about > div,.cover .copy,.cta,.callout,.tags";
+const CONTAINERS = "main,section,.step,.wall,.gallery,.slideshow,.facts,ul,ol,.about,.about > div,.cover .copy,.cta,.callout,.tags";
 const FLOW = "main:not(.flush),#work,.step,.about > div,.callout";
 const EDITOR_CSS = `
   [contenteditable]{outline:1px dashed transparent;outline-offset:3px;cursor:text}
@@ -643,7 +645,7 @@ function biggerBlock(b) {
 function describe(el) {
   if (!el) return "Nothing yet";
   const m = [
-    [".tile", "Project card"], [".cover", "Top banner"], [".step", "Step section"], [".gallery", "Image gallery"],
+    [".tile", "Project card"], [".cover", "Top banner"], [".step", "Step section"], [".slideshow", "Slideshow"], [".gallery", "Image gallery"],
     ["figure", "Image with caption"], [".facts", "Facts box"], [".fact", "Fact"], [".callout", "Callout box"],
     [".video", "Video"], ["hr", "Divider line"], [".tags", "Tags"], [".tags span", "Tag"], [".phase", "Part label"],
     ["ul,ol", "Bullet list"], ["li", "Bullet point"], [".story", "Quote"], ["h1", "Page title"], ["h2,h3,h4", "Heading"],
@@ -683,8 +685,9 @@ function paintSel() {
   const video = block && (block.matches(".video") ? block : block.querySelector && block.querySelector(".video"));
   $("videoTools").classList.toggle("hidden", !video);
   if (video) $("videoUrl").value = video.querySelector("iframe").getAttribute("src") || "";
-  const gal = el && el.closest && el.closest(".gallery");
+  const gal = el && el.closest && el.closest(".gallery,.slideshow");
   $("galTools").classList.toggle("hidden", !gal);
+  if (gal) $("bGalMode").textContent = gal.classList.contains("slideshow") ? "Turn into a grid" : "Turn into slideshow";
   $("blockTools").classList.toggle("hidden", !block);
   if (block) {
     $("bUp").disabled = !block.previousElementSibling || block.previousElementSibling.matches("[data-ed],.back");
@@ -695,7 +698,7 @@ function paintSel() {
 }
 /* ---------- drag to move, drag to resize (Wix-style) ---------- */
 let ui = null, ro = null, drag = null, dragEnded = 0;
-const SIZABLE = "img,figure,.gallery,p,h1,h2,h3,ul,ol,.callout,.video,.facts,.fact,.step,.about > div";
+const SIZABLE = "img,figure,.gallery,.slideshow,p,h1,h2,h3,ul,ol,.callout,.video,.facts,.fact,.step,.about > div";
 function ensureUi() {
   if (!doc) return null;
   if (ui && ui.move.isConnected && ui.move.ownerDocument === doc) return ui;
@@ -738,7 +741,7 @@ function zonesFor(b) {
   if (b.matches(".tile")) return ".wall";
   if (b.matches(".tags span")) return ".tags";
   if (b.matches(".step")) return "main:not(.flush)";
-  if (b.matches("img,figure")) return ".gallery," + FLOW;
+  if (b.matches("img,figure")) return ".gallery,.slideshow," + FLOW;
   return FLOW;
 }
 function findSpot(x, y) {
@@ -768,7 +771,7 @@ function findSpot(x, y) {
   }
   return null;
 }
-function rowish(parent) { const d = doc.defaultView.getComputedStyle(parent).display; return /grid|flex/.test(d) && parent.matches(".gallery,.wall,.facts,.tags"); }
+function rowish(parent) { const d = doc.defaultView.getComputedStyle(parent).display; return /grid|flex/.test(d) && parent.matches(".gallery,.slideshow,.wall,.facts,.tags"); }
 function sideOf(k, parent, x, y) {
   const r = k.getBoundingClientRect();
   const after = rowish(parent) ? x > r.left + r.width / 2 : y > r.top + r.height / 2;
@@ -820,9 +823,9 @@ function endMove() {
     const from = b.parentElement;
     spot.parent.insertBefore(b, spot.ref);
     // an image dropped into running text should sit on its own line at a sensible size
-    if (b.matches("img") && !spot.parent.matches(".gallery") && !b.style.width) { /* keeps natural size */ }
+    if (b.matches("img") && !spot.parent.matches(".gallery,.slideshow") && !b.style.width) { /* keeps natural size */ }
     afterStructure(spot.parent); if (from !== spot.parent) afterStructure(from);
-    if (from.matches(".gallery") && !from.children.length) { from.remove(); }
+    if (from.matches(".gallery,.slideshow") && !from.children.length) { from.remove(); }
     select(b, b);
     status("Moved. Press Undo if that's not where you wanted it.", "ok");
   } else placeUi();
@@ -887,8 +890,9 @@ function paintSize() {
   $("wSlider").value = w || 100; $("wVal").textContent = w ? w + "%" : "Auto";
   const a = alignOf(b);
   ["aL", "aC", "aR"].forEach(id => $(id).classList.toggle("on", ({ aL: "left", aC: "center", aR: "right" })[id] === a));
-  const gal = b.closest && b.closest(".gallery") || (b.matches(".gallery") ? b : null);
+  const gal = b.closest && b.closest(".gallery,.slideshow") || (b.matches(".gallery,.slideshow") ? b : null);
   if (gal) $("galCols").value = gal.getAttribute("data-cols") || "";
+  if (gal) $("bGalMode").textContent = gal.classList.contains("slideshow") ? "Turn into a grid" : "Turn into slideshow";
 }
 let sliding = false;
 $("wSlider").oninput = () => { if (!sel.block) return; if (!sliding) { snapshot(); sliding = true; } setWidth(sel.block, +$("wSlider").value); };
@@ -897,8 +901,15 @@ $("wReset").onclick = () => { const b = sel.block; if (!b) return; snapshot(); b
 $("aL").onclick = () => sel.block && setAlign(sel.block, "left");
 $("aC").onclick = () => sel.block && setAlign(sel.block, "center");
 $("aR").onclick = () => sel.block && setAlign(sel.block, "right");
+$("bGalMode").onclick = () => {
+  const el = sel.el || sel.block; const gal = el && el.closest && el.closest(".gallery,.slideshow"); if (!gal) return;
+  snapshot();
+  if (gal.classList.contains("slideshow")) { gal.classList.remove("slideshow", "hero-show"); gal.classList.add("gallery"); status("Now a grid of images.", "ok"); }
+  else { gal.classList.remove("gallery", "wide", "tall"); gal.classList.add("slideshow"); status("Now a slideshow. It plays on your live site.", "ok"); }
+  markDirty(); paintSize(); placeUi();
+};
 $("galCols").onchange = () => {
-  const el = sel.el || sel.block; const gal = el && el.closest && el.closest(".gallery"); if (!gal) return;
+  const el = sel.el || sel.block; const gal = el && el.closest && el.closest(".gallery,.slideshow"); if (!gal) return;
   snapshot();
   const v = $("galCols").value;
   if (v) gal.setAttribute("data-cols", v); else gal.removeAttribute("data-cols");
@@ -948,7 +959,7 @@ $("bDup").onclick = () => {
 };
 $("bDel").onclick = () => {
   const b = sel.block; if (!b) return;
-  if (b.matches(".step,.tile,.gallery,section,.callout") && !confirm("Delete this whole " + describe(b).toLowerCase() + "? (You can press Undo.)")) return;
+  if (b.matches(".step,.tile,.gallery,.slideshow,section,.callout") && !confirm("Delete this whole " + describe(b).toLowerCase() + "? (You can press Undo.)")) return;
   snapshot();
   const parent = b.parentElement, next = b.nextElementSibling || b.previousElementSibling;
   b.remove(); afterStructure(parent);
@@ -1049,7 +1060,7 @@ async function fillGallery(gal, files) {
   markDirty();
 }
 $("bGalAdd").onclick = async () => {
-  const gal = sel.el && sel.el.closest(".gallery"); if (!gal) return;
+  const gal = sel.el && sel.el.closest(".gallery,.slideshow"); if (!gal) return;
   const fs = await pickFiles(true); if (fs.length) await fillGallery(gal, fs);
 };
 
