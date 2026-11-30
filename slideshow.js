@@ -4,6 +4,28 @@
 (function () {
   if (document.querySelector("base[data-ed]")) return; // inside the editor: leave the plain images editable
 
+  /* ---------- email links: copy the address so they work without an email app ---------- */
+  var toast;
+  function showToast(msg) {
+    if (!toast) { toast = document.createElement("div"); toast.className = "toast"; toast.setAttribute("role", "status"); document.body.appendChild(toast); }
+    toast.textContent = msg; toast.classList.add("show");
+    clearTimeout(showToast.t); showToast.t = setTimeout(function () { toast.classList.remove("show"); }, 4000);
+  }
+  function copyText(t) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t);
+    var ta = document.createElement("textarea"); ta.value = t; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    ta.remove(); return Promise.resolve();
+  }
+  document.querySelectorAll('a[href^="mailto:"]').forEach(function (a) {
+    a.addEventListener("click", function () {
+      var email = a.getAttribute("href").slice(7).split("?")[0];
+      copyText(email).then(function () { showToast("Email copied: " + email); }, function () { showToast("My email: " + email); });
+      // the mailto link still opens an email app for people who have one
+    });
+  });
+
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var DELAY = 3000;
 

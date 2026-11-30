@@ -267,3 +267,8 @@ html.lb-lock { overflow: hidden; }
 @media (max-width: 720px) { .phase-cards { grid-template-columns: 1fr; } }
 
 .hint-cap { color: var(--soft); font-size: .95rem; margin: -22px 0 26px; text-align: center; max-width: none; }
+
+/* "Email copied" message */
+.toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); z-index: 1100; background: var(--cream); color: #07131c; font-weight: 700; padding: 12px 20px; border-radius: 10px; box-shadow: 0 8px 30px rgba(0,0,0,.45); opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; max-width: calc(100% - 32px); text-align: center; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.callout .hint { color: var(--soft); font-size: .95rem; margin: 6px 0 0; }
