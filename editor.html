@@ -145,6 +145,17 @@
         <p class="hint">Highlight words first, then press B, I or Link.</p>
       </div>
 
+      <div id="sizeText" class="hidden">
+        <label style="margin-top:12px">Text size <span id="tsVal" class="hint">100%</span></label>
+        <div class="grid3 fmt">
+          <button class="ghost" id="tsDown" title="Make text smaller" aria-label="Make text smaller" style="font-size:.85rem">A&minus;</button>
+          <button class="ghost" id="tsUp" title="Make text bigger" aria-label="Make text bigger" style="font-size:1.2rem">A+</button>
+          <button class="ghost" id="tsReset" title="Back to the normal size">Reset</button>
+        </div>
+        <button class="ghost full" id="tsPage" style="margin-top:8px">Make all text on this page bigger</button>
+        <p class="hint">Changes the paragraph, heading or list you clicked. Selecting a list changes every item in it.</p>
+      </div>
+
       <div id="imgTools" class="hidden">
         <button class="full" id="bReplace">Replace image</button>
         <p class="hint">Or drag a picture from your computer onto any image.</p>
@@ -678,6 +689,7 @@ function paintSel() {
   $("selHint").classList.toggle("hidden", !!shown);
   const editable = el && el.closest && el.closest("[contenteditable]");
   $("fmtTools").classList.toggle("hidden", !editable);
+  paintTextSize();
   $("imgTools").classList.toggle("hidden", !img);
   if (img) $("altText").value = img.getAttribute("alt") || "";
   $("linkTools").classList.toggle("hidden", !link);
@@ -901,6 +913,66 @@ $("wReset").onclick = () => { const b = sel.block; if (!b) return; snapshot(); b
 $("aL").onclick = () => sel.block && setAlign(sel.block, "left");
 $("aC").onclick = () => sel.block && setAlign(sel.block, "center");
 $("aR").onclick = () => sel.block && setAlign(sel.block, "right");
+/* ---------- text size ---------- */
+const TS_STEPS = [0.75, 0.85, 1, 1.1, 1.2, 1.35, 1.5, 1.7, 2, 2.4];
+const TS_SEL = "p,h1,h2,h3,h4,li,figcaption,blockquote,.kicker,.fact,.lead";
+function textTargets() {
+  const ed = sel.el && sel.el.closest && sel.el.closest("[contenteditable]");
+  let t = ed && ed.closest(TS_SEL) || ed || sel.block;
+  if (!t || !doc) return [];
+  if (t.matches("ul,ol")) return [...t.querySelectorAll(":scope > li")];
+  if (t.matches(TS_SEL)) return [t];
+  return [];
+}
+function scaleOf(n) { return parseFloat(n.getAttribute("data-scale") || "1"); }
+function baseRem(n) {
+  const w = doc.defaultView, old = n.style.fontSize;
+  n.style.fontSize = "";
+  const px = parseFloat(w.getComputedStyle(n).fontSize);
+  n.style.fontSize = old;
+  return px / parseFloat(w.getComputedStyle(doc.documentElement).fontSize);
+}
+function applyScale(n, sc) {
+  if (Math.abs(sc - 1) < 0.001) { n.style.removeProperty("font-size"); n.removeAttribute("data-scale"); }
+  else { n.style.fontSize = (baseRem(n) * sc).toFixed(3) + "rem"; n.setAttribute("data-scale", String(sc)); }
+  if (!n.getAttribute("style")) n.removeAttribute("style");
+}
+function stepScale(sc, dir) {
+  let i = TS_STEPS.findIndex(v => v >= sc - 0.001); if (i < 0) i = TS_STEPS.length - 1;
+  if (TS_STEPS[i] > sc + 0.001 && dir < 0) i--; // between steps
+  return TS_STEPS[Math.max(0, Math.min(TS_STEPS.length - 1, i + dir))];
+}
+function paintTextSize() {
+  const ts = textTargets();
+  $("sizeText").classList.toggle("hidden", !ts.length);
+  if (!ts.length) return;
+  const sc = scaleOf(ts[0]);
+  $("tsVal").textContent = Math.round(sc * 100) + "%";
+  $("tsDown").disabled = sc <= TS_STEPS[0]; $("tsUp").disabled = sc >= TS_STEPS[TS_STEPS.length - 1];
+}
+function changeSize(dir) {
+  const ts = textTargets(); if (!ts.length) return;
+  snapshot();
+  const next = dir === 0 ? 1 : stepScale(scaleOf(ts[0]), dir);
+  ts.forEach(n => applyScale(n, next));
+  markDirty(); paintTextSize(); placeUi();
+}
+$("tsUp").onclick = () => changeSize(1);
+$("tsDown").onclick = () => changeSize(-1);
+$("tsReset").onclick = () => changeSize(0);
+$("tsPage").onclick = () => {
+  if (!doc) return;
+  snapshot();
+  const main = doc.querySelector("main");
+  const now = parseFloat(main.getAttribute("data-scale") || "1");
+  const next = stepScale(now, 1);
+  main.style.fontSize = next === 1 ? "" : next + "em";
+  main.setAttribute("data-scale", String(next));
+  if (!main.getAttribute("style")) main.removeAttribute("style");
+  markDirty();
+  status("All text on this page is now " + Math.round(next * 100) + "%. Press Undo to go back.", "ok");
+};
+
 $("bGalMode").onclick = () => {
   const el = sel.el || sel.block; const gal = el && el.closest && el.closest(".gallery,.slideshow"); if (!gal) return;
   snapshot();
