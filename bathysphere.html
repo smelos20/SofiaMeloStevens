@@ -11,55 +11,76 @@
 <header class="site"><div class="inner">
   <a class="brand" href="index.html">Sofia Melo Stevens</a>
   <nav>
-    <a class="active" href="index.html">Work</a>
+    <a class="active" href="index.html#work">Work</a>
+    <a href="index.html#team">How I lead</a>
     <a href="about.html">About</a>
-    <a href="resume.html">Resume</a>
+    <a class="nav-cta" href="resume.html">Resume</a>
   </nav>
 </div></header>
 
-<main>
-  <a class="back" href="index.html">&larr; All work</a>
-  <h1>Deep Six</h1>
-  <p class="lead">My capstone: a retro-futuristic bathysphere and the landing room that holds it, with a worker aesthetic. I'm the team's producer, assigning and tracking everyone's tasks, and I build the environment in 3D.</p>
-
-  <div class="slideshow hero-show">
-    <img src="images/bathy-2.jpg" alt="Bathysphere hanging over the landing pool">
-    <img src="images/bathy-4.jpg" alt="Landing dock room, wide shot">
-    <img src="images/bathy-5.jpg" alt="Landing dock ramp and railings">
-    <img src="images/bathy-7.jpg" alt="Bathysphere close-up">
+<section class="cs-hero">
+  <img src="images/bathy-4.jpg" alt="The Deep Six landing room with the bathysphere over its pool">
+  <div class="copy">
+    <a class="back" href="index.html">&larr; All work</a>
+    <span class="eyebrow">Producer · 3D Environment Artist · Capstone</span>
+    <h1>Deep Six</h1>
+    <p class="lead">A retro-futuristic dive game built in Unreal Engine 5 by a team of 11. I run the team's production, and I build the bathysphere and the landing room that holds it.</p>
   </div>
+</section>
 
+<main class="cs">
   <div class="facts">
     <div class="fact"><b>My roles</b>Producer, 3D Environment Artist</div>
-    <div class="fact"><b>Type</b>Capstone (started in Studio I)</div>
     <div class="fact"><b>Team</b>11 people</div>
-    <div class="fact"><b>Engine</b>Unreal Engine 5</div>
+    <div class="fact"><b>Engine &amp; tools</b>UE5, Maya, Substance</div>
     <div class="fact"><b>Timeline</b>Fall 2026 to Spring 2027</div>
-    <div class="fact"><b>Concept art</b>Davi Souza</div>
-    <div class="fact"><b>Modeling</b>Maya</div>
-    <div class="fact"><b>Status</b>Work in progress</div>
+    <div class="fact"><b>Concept art</b>Davi Souza, Daylee Mayo (room)</div>
+    <div class="fact"><b>Status</b>In progress</div>
   </div>
 
-  <h2>Flythrough</h2>
-  <div class="video"><iframe src="https://player.vimeo.com/video/1247951700?h=3b7ec7a596" title="Bathysphere room flythrough" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div>
-
-
-
-  <h2>Producing the team</h2>
-  <p>As producer I break the project down into tasks, assign them to everyone on the team, and keep track of where each one stands, while also doing my own share of the 3D environment work.</p>
-  <h3>What I own</h3>
-  <ul class="bullets">
-    <li><b>Stepped into the production lead role</b> when the team had no sprint structure. I set up sprints, regular meetings and announcements so the team has clear tasks and a regular meeting rhythm.</li>
-    <li><b>Restructuring the art pipeline to finish concepts first,</b> so concepts go through their iterations before modeling starts. That cuts rework for the 3D artists and keeps art flowing in a straight line.</li>
-    <li><b>Assign and track everyone's tasks</b> through a sprint sheet, and plan and run the December winter sprint.</li>
-    <li><b>Model, texture and light</b> the bathysphere and landing dock environment in a retro-futuristic, worker aesthetic.</li>
-  </ul>
-
-  <h2>Building the environment</h2>
-  <p>This was my first time working in realism. My usual style is hand-painted materials and low-poly meshes, and I hadn't touched Maya in a long time, so this quarter was a big learning curve. Here's how the bathysphere and its room came together, pass by pass.</p>
-  <div class="facts">
-    <div class="fact"><b>Tools</b>Maya, Unreal Engine, Substance Painter, Photoshop, Procreate</div>
+  <h2 data-label="Production">Producing the team</h2>
+  <p>I'm the producer: I break the project into tasks, assign them to everyone, and keep track of where each one stands.</p>
+  <div class="stats page">
+    <div><b>11</b><span>people, every task on my sprint sheet</span></div>
+    <div><b>2 weeks</b><span>winter sprint I plan and run, Dec 3–17</span></div>
+    <div><b>GDC</b><span>first level and a trailer, aimed at a booth</span></div>
   </div>
+
+  <div class="ba">
+    <div class="before">
+      <h3>What I walked into</h3>
+      <ul>
+        <li>The design and tech leads came up with the idea, but no one was running sprints</li>
+        <li>No announcements, so people didn't know what was theirs</li>
+        <li>The team was lost and late to meetings</li>
+        <li>Artists modeling before concepts were done, then redoing work</li>
+      </ul>
+    </div>
+    <div class="after">
+      <h3>What I set up</h3>
+      <ul>
+        <li>Regular sprints, meetings and announcements</li>
+        <li>A sprint sheet with every task assigned and tracked</li>
+        <li>A day-by-day plan for the December winter sprint</li>
+        <li>A concepts-first pipeline, so artists model once</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 data-label="Pipeline">Concepts first</h2>
+  <p>I restructured the art pipeline so concepts go through their iterations before modeling starts. That cuts rework for the 3D artists and keeps art moving in a straight line.</p>
+  <div class="flow">
+    <div><b>Concept</b><span>Iterate on paper, where changes are cheap</span></div>
+    <div><b>Model</b><span>Build once, from an approved concept</span></div>
+    <div><b>Texture</b><span>Shared palette and trim sheets</span></div>
+    <div><b>In engine</b><span>Light, review, polish</span></div>
+  </div>
+
+  <h2 data-label="Flythrough">The room</h2>
+  <div class="video wide"><iframe src="https://player.vimeo.com/video/1247951700?h=3b7ec7a596" title="Bathysphere room flythrough" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div>
+
+  <h2 data-label="My own art">Building the environment</h2>
+  <p>Besides producing, I build the bathysphere and its room. This was my first time working in realism: my usual style is hand-painted materials and low-poly meshes, and I hadn't touched Maya in a long time. Here's how it came together, pass by pass.</p>
 
   <div class="step">
     <h3>Art direction</h3>
@@ -114,10 +135,9 @@
       <img src="images/ds-pass2-4.jpg" alt="Second pass, close-up" loading="lazy">
     </div>
 
-    <h3>The pivot: more doodads, better rust</h3>
+    <h3>More detail, better rust</h3>
     <p>The feedback I heard most was to add more doodads, so I added detail to the sides of the mesh and worked on better textures and colors. By the end I had learned a lot about smart masks and how colors work with the environment lighting, and I finally nailed how the rust should look.</p>
     <div class="slideshow">
-      <img src="images/ds-doodads.jpg" alt="Bathysphere with added side details" loading="lazy">
       <img src="images/ds-rust-1.jpg" alt="Final bathysphere textures" loading="lazy">
       <img src="images/ds-rust-2.jpg" alt="Final rust texture close-up" loading="lazy">
     </div>
@@ -138,15 +158,15 @@
       <img src="images/ds-room-block-1.jpg" alt="Room blockout" loading="lazy">
       <img src="images/ds-room-block-2.jpg" alt="Room blockout, walls and catwalk" loading="lazy">
       <img src="images/ds-room-block-3.jpg" alt="Room blockout with placeholder bathysphere" loading="lazy">
-      <figure><img src="images/ds-room-concept.jpg" alt="Concept of the landing room" loading="lazy"><figcaption>Room concept</figcaption></figure>
+      <figure><img src="images/ds-room-concept.jpg" alt="Concept of the landing room" loading="lazy"><figcaption>Room concept by Daylee Mayo</figcaption></figure>
       <img src="images/ds-room-pipes.jpg" alt="Pipe and wire assets on the wall" loading="lazy">
       <img src="images/ds-room-door.jpg" alt="Door and pillar assets" loading="lazy">
     </div>
     <h3>The walls</h3>
     <p>I learned I work best with something to base my work on, and that helped most with texturing. I really wanted to nail these walls because they fit our palette so well, and I love how they turned out.</p>
-    <div class="gallery ">
-      <img src="images/ds-walls-1.jpg" alt="Wall panel texture" loading="lazy">
-      <img src="images/ds-walls-2.jpg" alt="Wall texture detail" loading="lazy">
+    <div class="gallery">
+      <figure><img src="images/ds-walls-1.jpg" alt="Reference wall panel render" loading="lazy"><figcaption>Reference (not my work)</figcaption></figure>
+      <figure><img src="images/ds-walls-2.jpg" alt="My wall texture in Substance Painter" loading="lazy"><figcaption>My wall</figcaption></figure>
     </div>
 
     <h3>Final</h3>
@@ -166,9 +186,9 @@
 
 <footer>
   <div class="social">
-    <a href="https://www.artstation.com/sofiastevens2">ArtStation</a>
-    <a href="https://www.linkedin.com/in/sofia-melo-stevens-0525552b7/">LinkedIn</a>
-    <a href="https://www.instagram.com/meloss_art/">Instagram</a>
+    <a href="https://www.artstation.com/sofiastevens2" target="_blank" rel="noopener noreferrer">ArtStation</a>
+    <a href="https://www.linkedin.com/in/sofia-melo-stevens-0525552b7/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href="https://www.instagram.com/meloss_art/" target="_blank" rel="noopener noreferrer">Instagram</a>
     <a href="mailto:sofiamelos.art@gmail.com">Email</a>
   </div>
   <p style="margin:0 auto">© Sofia Melo Stevens</p>
