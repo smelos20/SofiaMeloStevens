@@ -441,9 +441,9 @@ main.cs .beat h3::before { content: none; }
 .lead-photo figcaption { margin-top: 12px; font-size: .92rem; color: #5a6870; }
 .band .lead-wrap h2 { margin: 0 0 6px; }
 .lead-intro { color: var(--paper-ink); font-size: 1.15rem; margin: 0 0 26px; max-width: 46ch; }
-.habit { display: grid; grid-template-columns: 56px 1fr; gap: 4px 14px; margin-bottom: 16px; align-items: baseline; }
-.habit b.n { font-family: var(--display); font-weight: 900; font-size: 3rem; line-height: .8; color: var(--rust); }
-.habit h3 { margin: 0; color: var(--paper-ink); font-size: 1.6rem; }
+.habit { display: grid; grid-template-columns: 56px 1fr; gap: 4px 14px; margin-bottom: 16px; align-items: start; }
+.habit b.n { font-family: var(--display); font-weight: 900; font-size: 3rem; line-height: .75; color: var(--rust); align-self: center; transform: translateY(2px); }
+.habit h3 { margin: 0; color: var(--paper-ink); font-size: 1.6rem; align-self: center; }
 .habit p { grid-column: 2; margin: 2px 0 0; color: #3d4c55; font-size: 1.04rem; max-width: 44ch; }
 .in-progress { color: var(--rust); font-weight: 800; }
 @media (max-width: 860px) { .lead-wrap { grid-template-columns: 1fr; gap: 32px; } }
