@@ -415,3 +415,21 @@ main.cs .callout h3::before { content: none; }
 .card.live { box-shadow: inset 0 0 0 2px var(--rust); }
 .card .badge { position: absolute; top: 14px; left: 14px; z-index: 2; display: inline-flex; align-items: center; gap: 8px; background: var(--rust); color: var(--on-rust); font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px; }
 .card .badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--on-rust); }
+
+/* ---------- production story (option C): big numbers + one story line, no boxes ---------- */
+.nums { display: flex; flex-wrap: wrap; margin: 26px 0 10px; }
+.nums > div { padding: 4px 40px 4px 0; margin: 0 40px 12px 0; border-right: 1px solid var(--line); }
+.nums > div:last-child { border-right: 0; }
+.nums b { display: block; font-family: var(--display); font-weight: 900; font-size: 4rem; line-height: 1; color: var(--rust); }
+.nums span { color: var(--soft); font-size: 1rem; }
+.story { margin-top: 36px; border-left: 3px solid var(--rust); padding-left: 36px; }
+.beat { display: grid; grid-template-columns: 240px 1fr; gap: 6px 40px; padding: 26px 0; border-bottom: 1px solid var(--line); position: relative; }
+.beat:last-child { border-bottom: 0; }
+.beat::before { content: ""; position: absolute; left: -44px; top: 34px; width: 13px; height: 13px; border-radius: 50%; background: var(--rust); }
+.beat .when { display: block; font-size: .8rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--steel); }
+.beat h3 { margin: 6px 0 0; font-size: 1.9rem; line-height: 1.05; }
+main.cs .beat h3::before { content: none; }
+.beat p { margin: 0 0 8px; max-width: 62ch; font-size: 1.08rem; }
+.beat p.was { color: var(--soft); }
+.beat em { font-style: normal; font-weight: 700; color: var(--cream); }
+@media (max-width: 760px) { .beat { grid-template-columns: 1fr; } .story { padding-left: 24px; } .beat::before { left: -32px; } .nums > div { padding-right: 24px; margin-right: 24px; } .nums b { font-size: 3rem; } }
