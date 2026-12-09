@@ -19,10 +19,10 @@
     ta.remove(); return Promise.resolve();
   }
   document.querySelectorAll('a[href^="mailto:"]').forEach(function (a) {
-    a.addEventListener("click", function () {
+    a.addEventListener("click", function (e) {
+      e.preventDefault(); // just copy: don't try to open an email app
       var email = a.getAttribute("href").slice(7).split("?")[0];
       copyText(email).then(function () { showToast("Email copied: " + email); }, function () { showToast("My email: " + email); });
-      // the mailto link still opens an email app for people who have one
     });
   });
 
