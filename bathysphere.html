@@ -5,9 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Deep Six | Sofia Melo Stevens</title>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="cs2.css">
   <script src="slideshow.js" defer></script>
+<script src="cs2.js" defer></script>
 </head>
-<body>
+<body class="p2">
 <header class="site"><div class="inner">
   <a class="brand" href="index.html">Sofia Melo Stevens</a>
   <nav>
@@ -17,147 +19,8 @@
     <a class="nav-cta" href="resume.html">Resume</a>
   </nav>
 </div></header>
-
-<section class="cs-hero">
-  <img src="images/bathy-4.jpg" alt="The Deep Six landing room with the bathysphere over its pool">
-  <div class="copy">
-    <a class="back" href="index.html">&larr; All work</a>
-    <span class="eyebrow">Producer · 3D Environment Artist · Capstone</span>
-    <h1>Deep Six</h1>
-    <p class="lead">A retro-futuristic dive game built in Unreal Engine 5 by a team of 11. I run the team's production, and I build the bathysphere and the landing room that holds it.</p>
-  </div>
-</section>
-
-<main class="cs">
-  <div class="facts">
-    <div class="fact"><b>My roles</b>Producer, 3D Environment Artist</div>
-    <div class="fact"><b>Team</b>11 people</div>
-    <div class="fact"><b>Engine &amp; tools</b>UE5, Maya, Substance</div>
-    <div class="fact"><b>Timeline</b>Fall 2026 to Spring 2027</div>
-    <div class="fact"><b>Concept art</b>Davi Souza, Daylee Mayo (room)</div>
-    <div class="fact"><b>Status</b>In progress</div>
-  </div>
-
-  <h2 data-label="Production">Producing the team</h2>
-  <p>I'm the producer: I break the project into tasks, assign them to everyone, and keep track of where each one stands.</p>
-  <div class="nums"><div><b>11</b><span>people on the team</span></div><div><b>2</b><span>week winter sprint, Dec 3–17</span></div><div><b>GDC</b><span>first level and trailer, aimed at a booth</span></div></div>
-  <div class="story">
-    <div class="beat"><div><span class="when">Fall 2026</span><h3>Stepping in</h3></div>
-      <div><p class="was">The leads who came up with the idea weren't running sprints, and the team was lost and late to meetings.</p><p><em>So I</em> took the production lead role and set up sprints, meetings and announcements.</p></div></div>
-    <div class="beat"><div><span class="when">Pipeline</span><h3>Concepts first</h3></div>
-      <div><p class="was">Artists were modeling before concepts were done, then redoing work.</p><p><em>So I</em> restructured the pipeline so concepts finish their iterations before modeling starts.</p></div></div>
-    <div class="beat"><div><span class="when">Every week</span><h3>The sprint sheet</h3></div>
-      <div><p class="was">Eleven people need to know what's theirs each day.</p><p><em>So I</em> assign and track every task on one sprint sheet.</p></div></div>
-    <div class="beat"><div><span class="when">Now</span><h3>Winter sprint</h3></div>
-      <div><p class="was">The goal: get the first level mostly done over break.</p><p><em>So I</em> planned and am running a two-week sprint, Dec 3–17, toward the first level and a trailer for GDC.</p></div></div>
-  </div>
-
-  <h2 data-label="Flythrough">The room</h2>
-  <div class="video wide"><iframe src="https://player.vimeo.com/video/1247951700?h=3b7ec7a596" title="Bathysphere room flythrough" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div>
-
-  <h2 data-label="My own art">Building the environment</h2>
-  <p>Besides producing, I build the bathysphere and its room. This was my first time working in realism: my usual style is hand-painted materials and low-poly meshes, and I hadn't touched Maya in a long time. Here's how it came together, pass by pass.</p>
-
-  <div class="step">
-    <h3>Art direction</h3>
-    <p>I built moodboards for the time period, for realism in games, and for real bathyspheres. Retro-futurism was hard to find references for: we wanted the style without tipping into sci-fi, and a bathysphere isn't a common thing to model.</p>
-    <div class="slideshow">
-      <img src="images/ds-mood-style.jpg" alt="Style moodboard for the time period" loading="lazy">
-      <img src="images/ds-mood-real.jpg" alt="Real-life bathysphere moodboard" loading="lazy">
-      <img src="images/ds-mood-ref.jpg" alt="Exterior reference board" loading="lazy">
-    </div>
-
-    <h3>Sketch and concept</h3>
-    <p>I started with my own sketch to decide what the bathysphere needed: what the windows would look like and where the lights would go. Davi Souza took it from there and gave me concepts I could model from.</p>
-    <div class="slideshow">
-      <figure><img src="images/ds-sketch.jpg" alt="Sofia's sketch of the bathysphere with notes" loading="lazy"><figcaption>My sketch</figcaption></figure>
-      <figure><img src="images/ds-concept-silhouettes.jpg" alt="Bathysphere silhouette concepts" loading="lazy"><figcaption>Silhouettes by Davi Souza</figcaption></figure>
-      <figure><img src="images/ds-concept-final.jpg" alt="Reworked bathysphere concept" loading="lazy"><figcaption>Reworked concept by Davi Souza</figcaption></figure>
-    </div>
-
-    <h3>Blockout and exterior modeling</h3>
-    <p>The hardest part was fitting every shape around the sphere without breaking it and losing the smooth surface. The more I worked, the easier it got.</p>
-    <div class="slideshow">
-      <img src="images/ds-blockout-1.jpg" alt="Bathysphere blockout" loading="lazy">
-      <img src="images/ds-blockout-2.jpg" alt="Bathysphere blockout with legs" loading="lazy">
-      <img src="images/ds-ext-1.jpg" alt="Exterior model, front" loading="lazy">
-      <img src="images/ds-ext-2.jpg" alt="Exterior model, side" loading="lazy">
-      <img src="images/ds-ext-3.jpg" alt="Exterior model, top hatch" loading="lazy">
-      <img src="images/ds-ext-4.jpg" alt="Exterior model, back" loading="lazy">
-    </div>
-    <h3>First texture pass</h3>
-    <p>A good start, with a lot still to fix: the colors were too dark and didn't work together, and the window wasn't opaque enough. It was great for finding the vibe I wanted, though.</p>
-    <div class="slideshow">
-      <figure><img src="images/ds-tex-1.jpg" alt="First textured bathysphere outdoors" loading="lazy"></figure>
-      <img src="images/ds-tex-2.jpg" alt="Texture pass, front" loading="lazy">
-      <img src="images/ds-tex-3.jpg" alt="Texture pass, angle" loading="lazy">
-      <img src="images/ds-tex-4.jpg" alt="Texture pass, side" loading="lazy">
-    </div>
-    <h3>First pass in engine</h3>
-    <p>The lighting was too dark, though the color of the lighting was working. The bathysphere was too shiny, and the textures were too large compared to the scale of the character, so both got reworked.</p>
-    <div class="slideshow">
-      <img src="images/ds-pass1-1.jpg" alt="First pass, front" loading="lazy">
-      <img src="images/ds-pass1-2.jpg" alt="First pass, angled" loading="lazy">
-      <img src="images/ds-pass1-3.jpg" alt="First pass, wide" loading="lazy">
-      <img src="images/ds-pass1-4.jpg" alt="First pass, close-up" loading="lazy">
-    </div>
-
-    <h3>Second pass</h3>
-    <p>After feedback I reworked the environment and the textures. Honestly, this pass got worse: I knew what I wanted but didn't execute it. The textures went too bright and we lost the interesting points on the bathysphere. That's when we decided to focus on just the bathysphere and its room.</p>
-    <div class="slideshow">
-      <img src="images/ds-pass2-1.jpg" alt="Second pass, front" loading="lazy">
-      <img src="images/ds-pass2-2.jpg" alt="Second pass, wide" loading="lazy">
-      <img src="images/ds-pass2-3.jpg" alt="Second pass, angled" loading="lazy">
-      <img src="images/ds-pass2-4.jpg" alt="Second pass, close-up" loading="lazy">
-    </div>
-
-    <h3>More detail, better rust</h3>
-    <p>The feedback I heard most was to add more doodads, so I added detail to the sides of the mesh and worked on better textures and colors. By the end I had learned a lot about smart masks and how colors work with the environment lighting, and I finally nailed how the rust should look.</p>
-    <div class="slideshow">
-      <img src="images/ds-rust-1.jpg" alt="Final bathysphere textures" loading="lazy">
-      <img src="images/ds-rust-2.jpg" alt="Final rust texture close-up" loading="lazy">
-    </div>
-
-    <h3>Advanced rendering</h3>
-    <p>With the textures finished, I rendered the final bathysphere inside Substance Painter to show off the model and materials up close, from every side.</p>
-    <div class="slideshow">
-      <img src="images/ds-render-1.jpg" alt="Final bathysphere rendered in Substance Painter, front" loading="lazy">
-      <img src="images/ds-render-2.jpg" alt="Final bathysphere rendered in Substance Painter, angled" loading="lazy">
-      <img src="images/ds-render-3.jpg" alt="Final bathysphere rendered in Substance Painter, side" loading="lazy">
-      <img src="images/ds-render-4.jpg" alt="Final bathysphere rendered in Substance Painter, back" loading="lazy">
-    </div>
-
-    <h3>Building the room</h3>
-    <p>I started the room with something I liked but didn't love, keeping the retro-futuristic look with a worker aesthetic. After a basic blockout and good feedback, I added pipes, areas and pillars to fill the space. A concept of the room helped me see the vision, and with two weeks left I focused on assets that would really fill it: big pipes, wires and pillars.</p>
-    <div class="slideshow">
-      <img src="images/ds-room-start.jpg" alt="First room blockout" loading="lazy">
-      <img src="images/ds-room-block-1.jpg" alt="Room blockout" loading="lazy">
-      <img src="images/ds-room-block-2.jpg" alt="Room blockout, walls and catwalk" loading="lazy">
-      <img src="images/ds-room-block-3.jpg" alt="Room blockout with placeholder bathysphere" loading="lazy">
-      <figure><img src="images/ds-room-concept.jpg" alt="Concept of the landing room" loading="lazy"><figcaption>Room concept by Daylee Mayo</figcaption></figure>
-      <img src="images/ds-room-pipes.jpg" alt="Pipe and wire assets on the wall" loading="lazy">
-      <img src="images/ds-room-door.jpg" alt="Door and pillar assets" loading="lazy">
-    </div>
-    <h3>The walls</h3>
-    <p>I learned I work best with something to base my work on, and that helped most with texturing. I really wanted to nail these walls because they fit our palette so well, and I love how they turned out.</p>
-    <div class="gallery">
-      <figure><img src="images/ds-walls-1.jpg" alt="Reference wall panel render" loading="lazy"><figcaption>Reference (not my work)</figcaption></figure>
-      <figure><img src="images/ds-walls-2.jpg" alt="My wall texture in Substance Painter" loading="lazy"><figcaption>My wall</figcaption></figure>
-    </div>
-
-    <h3>Final</h3>
-    <p>A heavy, worn machine in a room of cream walls and rust-orange supports, with deep blue water visible through the openings and a pool of dark water below it.</p>
-    <div class="slideshow">
-      <img src="images/bathy-1.jpg" alt="Bathysphere front view" loading="lazy">
-      <img src="images/bathy-3.jpg" alt="Bathysphere side view" loading="lazy">
-      <img src="images/bathy-6.jpg" alt="Bathysphere angled view" loading="lazy">
-    </div>
-
-    <div class="callout">
-      <h3>What I learned</h3>
-      <p>Going for a style completely different from what I'm used to was a learning curve, but it was worth it. I learned smart masks, how color works with lighting, and that I do my best work with strong references. I'm happy with the result and plan to keep working on it.</p>
-    </div>
-  </div>
+<main class="flush p2">
+<section class="p2-hero"><div class="slides"><img src="images/bathy-2.jpg" alt="The bathysphere over its pool in the landing room" class="on"><img src="images/bathy-5.jpg" alt="The landing room with the walkway" class="" loading=lazy><img src="images/bathy-6.jpg" alt="The bathysphere, angled view" class="" loading=lazy><img src="images/bathy-1.jpg" alt="The bathysphere, front view" class="" loading=lazy><img src="images/bathy-3.jpg" alt="The bathysphere, side view" class="" loading=lazy></div><div class="tx"><div class="w"><a class="back" href="index.html">&larr; All work</a><div class="top"><div><p class="lab">Deep Six · Capstone · In progress</p><h1 class="p2-title">Producer</h1></div><div class="meta"><div><b>Team</b>11 people</div><div><b>Engine</b>UE5, Maya, Substance</div><div><b>Also</b>3D environment artist</div><div><b>Next</b>GDC submission</div></div></div><p class="line">I stepped in as producer when the team had no structure. Production first, then my own art.</p><div class="dots"><button class="on" aria-label="Show render 1"></button><button class="" aria-label="Show render 2"></button><button class="" aria-label="Show render 3"></button><button class="" aria-label="Show render 4"></button><button class="" aria-label="Show render 5"></button></div></div></div></section><section class="w" style="padding-top:30px"><p class="lab">Production</p><div class="p2-row"><div><p class="lab">01 · Producing</p><h3>The sprint sheet</h3><p>Every task split down and assigned across art, tech, VFX, animation and UI, with one owner each.</p></div><span class="zwrap"><img src="images/ds-sprint-sheet-top.jpg" alt="The sprint sheet" loading="lazy" data-full="images/ds-sprint-sheet.jpg" data-cap="The sprint sheet"><span class="zm" aria-hidden="true">&#x2922;</span></span></div><div class="p2-row"><div><p class="lab">02 · Planning</p><h3>Calendar + roadmap</h3><p>What’s due when over winter break, and every team’s path to the GDC submission.</p></div><span class="zwrap"><img src="images/ds-roadmap.jpg" alt="Calendar + roadmap" loading="lazy" data-cap="Calendar + roadmap"><span class="zm" aria-hidden="true">&#x2922;</span></span></div><div class="p2-row"><div><p class="lab">03 · Tracking</p><h3>3D asset list</h3><p>Every asset, step by step: modeled, UV’d, textured, in engine.</p></div><span class="zwrap"><img src="images/ds-asset-list.jpg" alt="3D asset list" loading="lazy" data-cap="3D asset list"><span class="zm" aria-hidden="true">&#x2922;</span></span></div><div class="p2-row"><div><p class="lab">04 · Scheduling</p><h3>Winter break calendar</h3><p>Every deadline on one calendar the whole team can see.</p></div><span class="zwrap"><img src="images/ds-calendar.jpg" alt="Winter break calendar" loading="lazy" data-cap="Winter break calendar"><span class="zm" aria-hidden="true">&#x2922;</span></span></div></section><section class="w sec"><p class="lab">Flythrough</p><h2 class="p2-h">The room</h2><div class="video"><iframe src="https://player.vimeo.com/video/1247951700?h=3b7ec7a596" title="Bathysphere room flythrough" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div></section><section class="w sec"><p class="lab">My art · Breakdown</p><h2 class="p2-h">Building the bathysphere room</h2><p class="intro">My first time working in realism: my usual style is hand-painted and low-poly, and I hadn’t touched Maya in a long time. Each step has one big image that changes, with thumbnails underneath. Click any image to see it full screen and zoom in.</p><div class="p2-tl"><div class="p2-st"><span class="dot">1</span><h3>Art direction</h3><p class="tags"><span>Moodboards</span><span>Reference</span></p><p>I built moodboards for the time period, for realism in games, and for real bathyspheres. Retro-futurism was hard to find references for: we wanted the style without tipping into sci-fi, and a bathysphere isn’t a common thing to model.</p><div class="fx"><div><b class="no">What wasn’t working</b>Hard to find retro-futurist references</div><div><b class="yes">What I changed</b>Three boards: period style, real bathyspheres, exterior refs</div></div><div class="gal" data-items="[{&quot;s&quot;: &quot;images/ds-mood-style.jpg&quot;, &quot;c&quot;: &quot;Period style&quot;}, {&quot;s&quot;: &quot;images/ds-mood-real.jpg&quot;, &quot;c&quot;: &quot;Real bathyspheres&quot;}, {&quot;s&quot;: &quot;images/ds-mood-ref.jpg&quot;, &quot;c&quot;: &quot;Exterior reference&quot;}]"><div class="main"><button class="arr prev" aria-label="Previous image">&#8249;</button><button class="arr next" aria-label="Next image">&#8250;</button><div class="slot"><img class="one" src="images/ds-mood-style.jpg" alt="Period style" data-v="images/ds-mood-style.jpg"></div><span class="count">1 / 3</span><span class="zm" aria-hidden="true">&#x2922;</span></div><div class="th"><button class="on" aria-label="Image 1"><img src="images/ds-mood-style.jpg" alt="" loading="lazy"></button><button class="" aria-label="Image 2"><img src="images/ds-mood-real.jpg" alt="" loading="lazy"></button><button class="" aria-label="Image 3"><img src="images/ds-mood-ref.jpg" alt="" loading="lazy"></button></div><p class="cap">Period style</p></div></div><div class="p2-st"><span class="dot">2</span><h3>Sketch and concept</h3><p class="tags"><span>Sketch</span><span>Concept</span></p><p>I started with my own sketch to decide what the bathysphere needed: what the windows would look like and where the lights would go. Davi Souza took it from there and gave me concepts I could model from.</p><div class="fx"><div><b class="no">What wasn’t working</b>Needed a clear shape to model from</div><div><b class="yes">What I changed</b>My sketch, then Davi’s silhouettes and reworked concept</div></div><div class="gal" data-items="[{&quot;s&quot;: &quot;images/ds-sketch.jpg&quot;, &quot;c&quot;: &quot;My sketch&quot;}, {&quot;s&quot;: &quot;images/ds-concept-silhouettes.jpg&quot;, &quot;c&quot;: &quot;Silhouettes by Davi Souza&quot;}, {&quot;s&quot;: &quot;images/ds-concept-final.jpg&quot;, &quot;c&quot;: &quot;Reworked concept by Davi Souza&quot;}]"><div class="main"><button class="arr prev" aria-label="Previous image">&#8249;</button><button class="arr next" aria-label="Next image">&#8250;</button><div class="slot"><img class="one" src="images/ds-sketch.jpg" alt="My sketch" data-v="images/ds-sketch.jpg"></div><span class="count">1 / 3</span><span class="zm" aria-hidden="true">&#x2922;</span></div><div class="th"><button class="on" aria-label="Image 1"><img src="images/ds-sketch.jpg" alt="" loading="lazy"></button><button class="" aria-label="Image 2"><img src="images/ds-concept-silhouettes.jpg" alt="" loading="lazy"></button><button class="" aria-label="Image 3"><img src="images/ds-concept-final.jpg" alt="" loading="lazy"></button></div><p class="cap">My sketch</p></div></div><div class="p2-st"><span class="dot">3</span><h3>Block-out and exterior</h3><p class="tags"><span>Maya</span><span>Modeling</span></p><p>The hardest part was fitting every shape around the sphere without breaking it and losing the smooth surface. The more I worked, the easier it got.</p><div class="fx"><div><b class="no">What wasn’t working</b>Shapes broke the sphere’s smooth surface</div><div><b class="yes">What I changed</b>Kept practicing until the forms sat cleanly</div></div><div class="gal" data-items="[{&quot;s&quot;: &quot;images/ds-blockout-1.jpg&quot;, &quot;c&quot;: &quot;&quot;}, {&quot;s&quot;: &quot;images/ds-blockout-2.jpg&quot;, &quot;c&quot;: &quot;&quot;}, {&quot;s&quot;: &quot;images/ds-ext-1.jpg&quot;, &quot;c&quot;: &quot;&quot;}, {&quot;s&quot;: &quot;images/ds-ext-2.jpg&quot;, &quot;c&quot;: &quot;&quot;}, {&quot;s&quot;: &quot;images/ds-ext-3.jpg&quot;, &quot;c&quot;: &quot;&quot;}, {&quot;s&quot;: &quot;images/ds-ext-4.jpg&quot;, &quot;c&quot;: &quot;&quot;}]" data-pair="[&quot;images/ds-blockout-1.jpg&quot;, &quot;images/ds-ext-1.jpg&quot;, &quot;Block-out&quot;, &quot;Exterior model&quot;]" data-ra="1.231" data-rb="1.237"><div class="main pair"><button class="arr prev" aria-label="Previous image">&#8249;</button><button class="arr next" aria-label="Next image">&#8250;</button><div class="slot"><div class="two"><div style="flex:1.231 1 0"><span class="tag">Block-out</span><img src="images/ds-blockout-1.jpg" alt="Block-out" data-v="images/ds-blockout-1.jpg"></div><div style="flex:1.237 1 0"><span class="tag after">Exterior model</span><img src="images/ds-ext-1.jpg" alt="Exterior model" data-v="images/ds-ext-1.jpg"></div></div></div><span class="count">1 / 6</span><span class="zm" aria-hidden="true">&#x2922;</span></div><div class="th"><button class="pr on" aria-label="Block-out vs Exterior model"><img src="images/ds-blockout-1.jpg" alt=""><img src="images/ds-ext-1.jpg" alt=""></button><button class="" aria-label="Image 2"><img src="images/ds-blockout-2.jpg" alt="" loading="lazy"></button><button class="" aria-label="Image 3"><img src="images/ds-ext-1.jpg" alt="" loading="lazy"></button><button class="" aria-label="Image 4"><img src="images/ds-ext-2.jpg" alt="" loading="lazy"></button><button class="" aria-label="Image 5"><img src="images/ds-ext-3.jpg" alt="" loading="lazy"></button><button class="" aria-label="Image 6"><img src="images/ds-ext-4.jpg" alt="" loading="lazy"></button></div><p class="cap">Block-out vs Exterior model</p></div></div><div class="p2-st"><span class="dot">4</span><h3>First texture pass</h3><p class="tags"><span>Substance Painter</span></p><p>A good start, with a lot still to fix: the colors were too dark and didn’t work together, and the window wasn’t opaque enough. It was great for finding the vibe I wanted, though.</p><div class="fx"><div><b class="no">What wasn’t working</b>Colors too dark; window not opaque enough</div><div><b class="yes">What I changed</b>Found the vibe to build on</div></div><div class="gal" data-items="[{&quot;s&quot;: &quot;images/ds-tex-1.jpg&quot;, &quot;c&quot;: &quot;&quot;}, {&quot;s&quot;: &quot;images/ds-tex-2.jpg&quot;, &quot;c&quot;: &quot;&quot;}, {&quot;s&quot;: &quot;images/ds-tex-3.jpg&quot;, &quot;c&quot;: &quot;&quot;}, {&quot;s&quot;: &quot;images/ds-tex-4.jpg&quot;, &quot;c&quot;: &quot;&quot;}]" data-pair="[&quot;images/ds-tex-1.jpg&quot;, &quot;images/ds-rust-1.jpg&quot;, &quot;First texture pass&quot;, &quot;Final rust&quot;]" data-ra="1.664" data-rb="1.362"><div class="main pair"><button class="arr prev" aria-label="Previous image">&#8249;</button><button class="arr next" aria-label="Next image">&#8250;</button><div class="slot"><div class="two"><div style="flex:1.664 1 0"><span class="tag">First texture pass</span><img src="images/ds-tex-1.jpg" alt="First texture pass" data-v="images/ds-tex-1.jpg"></div><div style="flex:1.362 1 0"><span class="tag after">Final rust</span><img src="images/ds-rust-1.jpg" alt="Final rust" data-v="images/ds-rust-1.jpg"></div></div></div><span class="count">1 / 4</span><span class="zm" aria-hidden="true">&#x2922;</span></div><div class="th"><button class="pr on" aria-label="First texture pass vs Final rust"><img src="images/ds-tex-1.jpg" alt=""><img src="images/ds-rust-1.jpg" alt=""></button><button class="" aria-label="Image 2"><img src="images/ds-tex-2.jpg" alt="" loading="lazy"></button><button class="" aria-label="Image 3"><img src="images/ds-tex-3.jpg" alt="" loading="lazy"></button><button class="" aria-label="Image 4"><img src="images/ds-tex-4.jpg" alt="" loading="lazy"></button></div><p class="cap">First texture pass vs Final rust</p></div></div><div class="p2-st"><span class="dot">5</span><h3>First and second pass in engine</h3><p class="tags"><span>Unreal Engine 5</span><span>Lighting</span></p><p>The first pass was too dark and too shiny, and the textures were too large for the character’s scale. The second pass overcorrected: too bright, and we lost the interesting points. That’s when we decided to focus on the bathysphere and its room.</p><div class="fx"><div><b class="no">What wasn’t working</b>Too dark, then too bright</div><div><b class="yes">What I changed</b>Scaled textures down and narrowed the scope</div></div><div class="gal" data-items="[{&quot;s&quot;: &quot;images/ds-pass1-1.jpg&quot;, &quot;c&quot;: &quot;Pass 1&quot;}, {&quot;s&quot;: &quot;images/ds-pass1-3.jpg&quot;, &quot;c&quot;: &quot;Pass 1&quot;}, {&quot;s&quot;: &quot;images/ds-pass2-1.jpg&quot;, &quot;c&quot;: &quot;Pass 2&quot;}, {&quot;s&quot;: &quot;images/ds-pass2-2.jpg&quot;, &quot;c&quot;: &quot;Pass 2&quot;}]" data-pair="[&quot;images/ds-pass1-1.jpg&quot;, &quot;images/ds-pass2-1.jpg&quot;, &quot;Pass 1&quot;, &quot;Pass 2&quot;]" data-ra="1.770" data-rb="1.770"><div class="main pair"><button class="arr prev" aria-label="Previous image">&#8249;</button><button class="arr next" aria-label="Next image">&#8250;</button><div class="slot"><div class="two"><div style="flex:1.770 1 0"><span class="tag">Pass 1</span><img src="images/ds-pass1-1.jpg" alt="Pass 1" data-v="images/ds-pass1-1.jpg"></div><div style="flex:1.770 1 0"><span class="tag after">Pass 2</span><img src="images/ds-pass2-1.jpg" alt="Pass 2" data-v="images/ds-pass2-1.jpg"></div></div></div><span class="count">1 / 4</span><span class="zm" aria-hidden="true">&#x2922;</span></div><div class="th"><button class="pr on" aria-label="Pass 1 vs Pass 2"><img src="images/ds-pass1-1.jpg" alt=""><img src="images/ds-pass2-1.jpg" alt=""></button><button class="" aria-label="Image 2"><img src="images/ds-pass1-3.jpg" alt="" loading="lazy"></button><button class="" aria-label="Image 3"><img src="images/ds-pass2-1.jpg" alt="" loading="lazy"></button><button class="" aria-label="Image 4"><img src="images/ds-pass2-2.jpg" alt="" loading="lazy"></button></div><p class="cap">Pass 1 vs Pass 2</p></div></div><div class="p2-st"><span class="dot">6</span><h3>More detail, better rust</h3><p class="tags"><span>Smart masks</span><span>Color</span></p><p>The feedback I heard most was to add more doodads, so I added detail to the sides of the mesh. I learned smart masks and how colors work with the environment lighting, and finally nailed the rust.</p><div class="fx"><div><b class="no">What wasn’t working</b>Not enough surface detail</div><div><b class="yes">What I changed</b>Added doodads; smart-mask rust</div></div><div class="gal" data-items="[{&quot;s&quot;: &quot;images/ds-rust-1.jpg&quot;, &quot;c&quot;: &quot;&quot;}, {&quot;s&quot;: &quot;images/ds-rust-2.jpg&quot;, &quot;c&quot;: &quot;&quot;}, {&quot;s&quot;: &quot;images/ds-render-1.jpg&quot;, &quot;c&quot;: &quot;Substance render&quot;}, {&quot;s&quot;: &quot;images/ds-render-3.jpg&quot;, &quot;c&quot;: &quot;Substance render&quot;}]"><div class="main"><button class="arr prev" aria-label="Previous image">&#8249;</button><button class="arr next" aria-label="Next image">&#8250;</button><div class="slot"><img class="one" src="images/ds-rust-1.jpg" alt="" data-v="images/ds-rust-1.jpg"></div><span class="count">1 / 4</span><span class="zm" aria-hidden="true">&#x2922;</span></div><div class="th"><button class="on" aria-label="Image 1"><img src="images/ds-rust-1.jpg" alt="" loading="lazy"></button><button class="" aria-label="Image 2"><img src="images/ds-rust-2.jpg" alt="" loading="lazy"></button><button class="" aria-label="Image 3"><img src="images/ds-render-1.jpg" alt="" loading="lazy"></button><button class="" aria-label="Image 4"><img src="images/ds-render-3.jpg" alt="" loading="lazy"></button></div><p class="cap"></p></div></div><div class="p2-st"><span class="dot">7</span><h3>Building the room</h3><p class="tags"><span>Block-out</span><span>Modular assets</span></p><p>I started with something I liked but didn’t love, then added pipes, areas and pillars. Daylee Mayo’s room concept helped me see the vision, and with two weeks left I focused on big pipes, wires and pillars.</p><div class="fx"><div><b class="no">What wasn’t working</b>Room felt empty</div><div><b class="yes">What I changed</b>Big pipes, wires and pillars to fill it</div></div><div class="gal" data-items="[{&quot;s&quot;: &quot;images/ds-room-start.jpg&quot;, &quot;c&quot;: &quot;First block-out&quot;}, {&quot;s&quot;: &quot;images/ds-room-block-2.jpg&quot;, &quot;c&quot;: &quot;&quot;}, {&quot;s&quot;: &quot;images/ds-room-concept.jpg&quot;, &quot;c&quot;: &quot;Concept by Daylee Mayo&quot;}, {&quot;s&quot;: &quot;images/ds-room-pipes.jpg&quot;, &quot;c&quot;: &quot;&quot;}]" data-pair="[&quot;images/ds-room-start.jpg&quot;, &quot;images/bathy-5.jpg&quot;, &quot;First block-out&quot;, &quot;Final room&quot;]" data-ra="2.025" data-rb="1.770"><div class="main pair"><button class="arr prev" aria-label="Previous image">&#8249;</button><button class="arr next" aria-label="Next image">&#8250;</button><div class="slot"><div class="two"><div style="flex:2.025 1 0"><span class="tag">First block-out</span><img src="images/ds-room-start.jpg" alt="First block-out" data-v="images/ds-room-start.jpg"></div><div style="flex:1.770 1 0"><span class="tag after">Final room</span><img src="images/bathy-5.jpg" alt="Final room" data-v="images/bathy-5.jpg"></div></div></div><span class="count">1 / 4</span><span class="zm" aria-hidden="true">&#x2922;</span></div><div class="th"><button class="pr on" aria-label="First block-out vs Final room"><img src="images/ds-room-start.jpg" alt=""><img src="images/bathy-5.jpg" alt=""></button><button class="" aria-label="Image 2"><img src="images/ds-room-block-2.jpg" alt="" loading="lazy"></button><button class="" aria-label="Image 3"><img src="images/ds-room-concept.jpg" alt="" loading="lazy"></button><button class="" aria-label="Image 4"><img src="images/ds-room-pipes.jpg" alt="" loading="lazy"></button></div><p class="cap">First block-out vs Final room</p></div></div><div class="p2-st"><span class="dot">8</span><h3>The walls and final</h3><p class="tags"><span>Texturing</span><span>Lighting</span></p><p>I work best with something to base my work on. I really wanted to nail these walls because they fit our palette, and I love how they turned out.</p><div class="fx"><div><b class="no">What wasn’t working</b>Wanted walls that fit the palette</div><div><b class="yes">What I changed</b>Matched a reference, then lit the final room</div></div><div class="gal" data-items="[{&quot;s&quot;: &quot;images/ds-walls-1.jpg&quot;, &quot;c&quot;: &quot;Reference (not my work)&quot;}, {&quot;s&quot;: &quot;images/ds-walls-2.jpg&quot;, &quot;c&quot;: &quot;My wall&quot;}, {&quot;s&quot;: &quot;images/bathy-1.jpg&quot;, &quot;c&quot;: &quot;Final&quot;}, {&quot;s&quot;: &quot;images/bathy-6.jpg&quot;, &quot;c&quot;: &quot;Final&quot;}]" data-pair="[&quot;images/ds-walls-1.jpg&quot;, &quot;images/ds-walls-2.jpg&quot;, &quot;Reference&quot;, &quot;My wall&quot;]" data-ra="1.000" data-rb="0.838"><div class="main pair"><button class="arr prev" aria-label="Previous image">&#8249;</button><button class="arr next" aria-label="Next image">&#8250;</button><div class="slot"><div class="two"><div style="flex:1.000 1 0"><span class="tag">Reference</span><img src="images/ds-walls-1.jpg" alt="Reference" data-v="images/ds-walls-1.jpg"></div><div style="flex:0.838 1 0"><span class="tag after">My wall</span><img src="images/ds-walls-2.jpg" alt="My wall" data-v="images/ds-walls-2.jpg"></div></div></div><span class="count">1 / 4</span><span class="zm" aria-hidden="true">&#x2922;</span></div><div class="th"><button class="pr on" aria-label="Reference vs My wall"><img src="images/ds-walls-1.jpg" alt=""><img src="images/ds-walls-2.jpg" alt=""></button><button class="" aria-label="Image 2"><img src="images/ds-walls-2.jpg" alt="" loading="lazy"></button><button class="" aria-label="Image 3"><img src="images/bathy-1.jpg" alt="" loading="lazy"></button><button class="" aria-label="Image 4"><img src="images/bathy-6.jpg" alt="" loading="lazy"></button></div><p class="cap">Reference vs My wall</p></div></div></div></section><section class="w sec closer"><h3>What I learned</h3><p>Going for a style completely different from what I’m used to was a learning curve, but it was worth it. I learned smart masks, how color works with lighting, and that I do my best work with strong references. I’m happy with the result and plan to keep working on it.</p></section>
 </main>
 
 <footer>
