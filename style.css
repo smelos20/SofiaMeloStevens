@@ -272,3 +272,14 @@ html.lb-lock { overflow: hidden; }
 .toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); z-index: 1100; background: var(--cream); color: #07131c; font-weight: 700; padding: 12px 20px; border-radius: 10px; box-shadow: 0 8px 30px rgba(0,0,0,.45); opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; max-width: calc(100% - 32px); text-align: center; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 .callout .hint { color: var(--soft); font-size: .95rem; margin: 6px 0 0; }
+
+/* Homepage: readable menu band, "Now" tag, Hi section */
+header.site.over { background: rgba(7,19,28,.82); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(240,230,204,.12); }
+header.site.over nav a { opacity: 1; color: var(--cream); }
+.cover .now { display: inline-flex; align-items: center; gap: 10px; background: rgba(7,19,28,.75); border: 1px solid var(--rust); color: var(--cream); padding: 6px 14px; border-radius: 999px; font-size: .85rem; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 18px; }
+.cover .now i { width: 8px; height: 8px; border-radius: 50%; background: var(--rust); box-shadow: 0 0 0 4px rgba(226,104,59,.25); }
+.hi { max-width: var(--max); margin: 96px auto 40px; padding: 0 24px; display: grid; grid-template-columns: 240px 1fr; gap: 40px; align-items: center; }
+.hi img { width: 240px; aspect-ratio: 4 / 5; object-fit: cover; border: 1px solid var(--line); transform: rotate(-2deg); }
+.hi h2 { font-size: clamp(2.4rem, 5vw, 3.6rem); margin-bottom: 12px; }
+.hi p { max-width: 60ch; }
+@media (max-width: 700px) { .hi { grid-template-columns: 1fr; } .hi img { width: 180px; } }
